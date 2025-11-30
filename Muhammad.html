@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 20th Birthday, Muhammad!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- CSS Styling (New Pastel Anime Theme) --- */
+        :root {
+            --pastel-pink: #FFB6C1;
+            --pastel-blue: #ADD8E6;
+            --pastel-yellow: #FFFACD;
+            --pastel-purple: #E6E6FA;
+            --text-dark: #4A4A4A;
+            --text-light: #F8F8F8;
+            --background-gradient: linear-gradient(135deg, #FFDAB9, #FFC0CB, #ADD8E6, #E6E6FA);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden; 
+            background: var(--background-gradient);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-dark);
+        }
+        
+        /* Konten Utama (Awalnya Tersembunyi) */
+        .main-content {
+            opacity: 0; 
+            transition: opacity 1s ease-in;
+            position: relative;
+            z-index: 10; 
+            width: 100%; 
+            height: 100%; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* --- TAMPILAN AWAL/GATE SCREEN --- */
+        .gate-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, var(--pastel-blue), var(--pastel-purple));
+            z-index: 100; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; transition: opacity 0.8s ease-out, visibility 0.8s; padding: 20px;
+        }
+        .gate-title {
+            font-family: 'Pacifico', cursive; font-size: 2.5rem; color: var(--text-dark);
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.7); margin-bottom: 30px;
+            max-width: 90%; line-height: 1.3;
+        }
+        .enter-btn {
+            background-color: var(--pastel-pink); color: white; border: 2px solid var(--pastel-yellow);
+            padding: 15px 40px; border-radius: 50px; font-weight: bold; cursor: pointer;
+            font-family: 'Quicksand', sans-serif; font-size: 1.4rem; letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .enter-btn:hover {
+            transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); background-color: #FFC0CB;
+        }
+
+        /* --- BACKGROUND PARTICLES (SOFT BOKEH / DUST) --- */
+        .particle-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+            pointer-events: none; overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.8), rgba(255,255,255,0));
+            border-radius: 50%; animation: floatAndFade var(--duration) infinite ease-in-out;
+            opacity: 0; filter: blur(2px);
+        }
+        @keyframes floatAndFade {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            50% { opacity: 0.8; transform: translateY(-50vh) scale(1); }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+
+        /* --- MAIN CONTENT CONTAINER --- */
+        .container {
+            position: relative; z-index: 10; padding: 40px;
+            background-color: rgba(255, 255, 255, 0.95); border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); max-width: 90%; opacity: 0;
+            transform: scale(0.8); animation: containerReveal 1s ease-out forwards;
+            border: 2px solid var(--pastel-blue);
+        }
+        @keyframes containerReveal { to { opacity: 1; transform: scale(1); } }
+
+        h1.main-title {
+            font-family: 'Pacifico', cursive; font-size: 3.5rem; color: var(--pastel-pink);
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1); opacity: 0; animation: fadeInDown 1s ease-out forwards 0.5s;
+            line-height: 1.2;
+        }
+        @keyframes fadeInDown { 0% { opacity: 0; transform: translateY(-30px); } 100% { opacity: 1; transform: translateY(0); } }
+
+        h2.name-age {
+            font-family: 'Quicksand', sans-serif; font-size: 2.5rem; color: var(--text-dark);
+            margin: 15px 0 30px 0; opacity: 0; animation: fadeInUp 1s ease-out forwards 1s;
+        }
+        @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+
+        .message {
+            font-size: 1.2rem; max-width: 600px; margin: 30px auto; line-height: 1.8;
+            color: var(--text-dark); border-bottom: 1px dashed var(--pastel-blue);
+            padding-bottom: 25px; border-top: 1px dashed var(--pastel-blue); padding-top: 25px;
+            opacity: 0; animation: fadeIn 1s ease-out forwards 1.5s;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        
+        .highlight { color: var(--pastel-pink); font-weight: bold; }
+
+        /* --- Arabic Text Styling (Lebih Besar & Jelas) --- */
+        .arabic-text {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 2.8rem; 
+            direction: rtl; 
+            color: var(--text-dark); /* Menggunakan warna gelap agar kontras */
+            margin-top: 40px;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards 2s;
+            line-height: 1.6;
+        }
+
+        .arabic-love {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 4rem; /* Sangat besar untuk penekanan */
+            direction: rtl;
+            color: var(--pastel-purple); 
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards 2.5s;
+        }
+        
+        .spotify-btn { 
+            background-color: #1DB954; color: white; border: none; padding: 12px 25px;
+            border-radius: 50px; font-weight: bold; cursor: pointer; text-decoration: none;
+            box-shadow: 0 0 15px rgba(29, 185, 84, 0.5); transition: all 0.2s; font-family: 'Quicksand', sans-serif;
+            letter-spacing: 1px; display: inline-block; margin-top: 30px;
+        }
+
+        /* --- Responsif --- */
+        @media (max-width: 768px) {
+            h1.main-title { font-size: 2.5rem; }
+            h2.name-age { font-size: 1.8rem; }
+            .message { font-size: 1rem; }
+            .arabic-text { font-size: 1.6rem; }
+            .arabic-love { font-size: 3rem; }
+            .container { padding: 30px 20px; }
+        }
+        @media (max-width: 480px) {
+            h1.main-title { font-size: 2rem; }
+            h2.name-age { font-size: 1.5rem; }
+            .message { font-size: 0.9rem; }
+            .arabic-text { font-size: 1.4rem; line-height: 1.4; }
+            .arabic-love { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="gate-screen" id="gateScreen">
+        <h2 class="gate-title">A Magical Journey Awaits...</h2>
+        <h2 class="gate-title">Prepare for a New Chapter!</h2>
+        <button class="enter-btn" onclick="enterWorld()">
+            CLICK TO ENTER THE FANTASY WORLD ✨
+        </button>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="particle-container" id="particleContainer"></div>
+
+        <audio id="fantasyMusic" loop>
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-fairytale-game-music-1123.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <div class="container">
+            <h1 class="main-title">Happy 20th Birthday!</h1>
+            <h2 class="name-age">Dear Muhammad, The Grown-Up Man.</h2>
+            
+            <div class="message">
+                <p>Thank you for fighting so hard all this time. You are truly <span class="highlight">amazing and strong</span>.</p>
+                <p>May all your wishes and hopes come true at 20, and may you have a <span class="highlight">better life with abundant blessings, wealth, and good health</span>.</p>
+            </div>
+
+            <div class="arabic-text">
+                بارك الله فيك ورزقك الصحة والخير الوفير
+            </div>
+            <div class="arabic-love">
+                أنا أحبك
+            </div>
+            
+            <a href="#" class="spotify-btn" id="spotify-link">
+                🎧 FIND ANIME PLAYLISTS ON SPOTIFY 🎧
+            </a>
+            
+        </div>
+        
+    </div>
+
+    <script>
+        // --- JavaScript untuk Gate Screen, Musik & Konfeti/Particles ---
+        
+        const gateScreen = document.getElementById('gateScreen');
+        const mainContent = document.getElementById('mainContent');
+        const music = document.getElementById('fantasyMusic');
+        const spotifyLink = document.getElementById('spotify-link');
+        const particleContainer = document.getElementById('particleContainer');
+
+        function enterWorld() {
+            music.play().catch(e => {
+                console.error("Autoplay failed:", e);
+            });
+
+            gateScreen.style.opacity = '0';
+            setTimeout(() => {
+                gateScreen.style.visibility = 'hidden';
+                mainContent.style.opacity = '1';
+                
+                launchSoftConfetti();
+                createBackgroundParticles();
+            }, 800); 
+            
+            const query = "Relaxing Anime Lo-fi OST Spotify Playlist";
+            spotifyLink.href = `https://www.google.com/search?q=${encodeURIComponent(query)}&btnI`;
+            spotifyLink.target = "_blank";
+        }
+        
+        // Efek Konfeti Lembut (untuk awal)
+        function launchSoftConfetti() {
+            confetti({
+                particleCount: 70, spread: 100, angle: 90,
+                origin: { x: 0.5, y: 0.5 }, colors: ['#FFB6C1', '#ADD8E6', '#FFFACD', '#E6E6FA', '#FFFFFF'],
+                shapes: ['circle'], scalar: 0.8, decay: 0.9, gravity: 0.7, disableForReducedMotion: true
+            });
+        }
+
+        // Efek Partikel Latar Belakang (Debu Peri/Bokeh)
+        function createBackgroundParticles() {
+            const numParticles = 40;
+            for (let i = 0; i < numParticles; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = `${Math.random() * 20 + 10}px`;
+                particle.style.height = particle.style.width;
+                particle.style.top = `${Math.random() * 100 + 100}%`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.setProperty('--duration', `${Math.random() * 20 + 15}s`);
+                particle.style.animationDelay = `${Math.random() * 10}s`;
+                particleContainer.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>
+  
+ 
